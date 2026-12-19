@@ -1,0 +1,5 @@
+task_config: "configs/task.yaml"
+prediction_path: "outputs/predictions/dev_predictions"
+gold_path: "data/raw/dev"
+split: "dev"
+metric: "TODO_OFFICIAL_METRIC"

@@ -1,0 +1,6 @@
+experiment:
+  run_name: "simple-baseline"
+  method: "TODO_TASK_APPROPRIATE_SIMPLE_BASELINE"
+  seed: 42
+  task_config: "configs/task.yaml"
+  output_dir: "outputs/baseline"

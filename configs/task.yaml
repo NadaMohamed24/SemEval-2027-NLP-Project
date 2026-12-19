@@ -1,0 +1,20 @@
+task:
+  name: "TODO_OFFICIAL_TASK_NAME"
+  subtask: "TODO"
+  official_url: "TODO"
+  language: "TODO"
+  input_format: "TODO"
+  target_format: "TODO"
+data:
+  root: "data"
+  train: "data/raw/train"
+  dev: "data/raw/dev"
+  test: "data/raw/test"
+  licence: "TODO"
+  external_data_allowed: "TODO_CHECK_OFFICIAL_RULES"
+evaluation:
+  primary_metric: "TODO_OFFICIAL_METRIC"
+  higher_is_better: true
+  test_labels_available: false
+reproducibility:
+  seeds: [42, 123, 2027]
