@@ -1,0 +1,7 @@
+{
+  "SPEC_EPOCHS": 3,
+  "SPEC_BACKBONE_LR": 5e-06,
+  "SPEC_HEAD_LR": 5e-05,
+  "SPEC_WARMUP_RATIO": 0.06,
+  "THRESHOLD": 0.5
+}

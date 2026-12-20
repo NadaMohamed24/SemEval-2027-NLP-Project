@@ -1,0 +1,5 @@
+{
+  "notebooks/bart_nli/E1_Baseline.ipynb": "dc1061ecc36a07edcdfc060257db404c0cb9b3aeeb9a925cfebdb506a1e6c5fd",
+  "notebooks/bart_nli/E2_Negative_Specialist.ipynb": "8b54aa451257ab8a7232c413f267896af508992c5d8fcf937361f02ce690fc49",
+  "notebooks/bart_nli/E3_Directional_Entailment.ipynb": "798e1280f19c71213c1caad1061e6f8214dff6cb1a582cf055eabaf84d158726"
+}

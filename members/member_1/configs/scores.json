@@ -1,0 +1,26 @@
+{
+  "E1": {
+    "correct": 551,
+    "macro_f1": 0.81,
+    "weighted_f1": 0.8326,
+    "negative_f1": 0.6269,
+    "soft_cons": 0.8917,
+    "hard_cons": 0.8484
+  },
+  "E2": {
+    "correct": 554,
+    "macro_f1": 0.8236,
+    "weighted_f1": 0.8419,
+    "negative_f1": 0.6783,
+    "soft_cons": 0.8809,
+    "hard_cons": 0.8412
+  },
+  "E3": {
+    "correct": 505,
+    "macro_f1": 0.7495,
+    "weighted_f1": 0.7692,
+    "negative_f1": 0.5941,
+    "soft_cons": 0.8881,
+    "hard_cons": 0.7834
+  }
+}

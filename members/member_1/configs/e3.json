@@ -1,0 +1,8 @@
+{
+  "E3_EPOCHS": 2,
+  "E3_PATIENCE": 2,
+  "E3_LR": 5e-06,
+  "E3_WARMUP_RATIO": 0.05,
+  "LABEL_SMOOTHING": 0.1,
+  "SELECT_BY": "dev_loss"
+}

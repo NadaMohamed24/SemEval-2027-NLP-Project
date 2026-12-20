@@ -1,0 +1,7 @@
+{
+  "E1_EPOCHS": 2,
+  "E1_PATIENCE": 2,
+  "E1_BACKBONE_LR": 1e-05,
+  "E1_HEAD_LR": 5e-05,
+  "E1_WARMUP_RATIO": 0.05
+}

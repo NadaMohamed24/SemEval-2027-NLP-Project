@@ -1,0 +1,7 @@
+{
+  "MODEL_ID": "ynie/bart-large-snli_mnli_fever_anli_R1_R2_R3-nli",
+  "SEED": 42,
+  "BATCH_SIZE": 8,
+  "WEIGHT_DECAY": 0.01,
+  "MAX_GRAD_NORM": 1.0
+}
