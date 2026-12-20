@@ -1,95 +1,281 @@
-# SemEval 2027 Project 
+# SemEval-2027 Task 2: DiCo-NLI
 
-## Repository layout
+This repository contains our team project for **SemEval-2027 Task 2: Disentangled Conceptual Natural Language Inference (DiCo-NLI)**.
+
+We participate in **Track 1: English**, developing, evaluating, and comparing different approaches for classifying sentence pairs according to their semantic relations.
+
+## Repository Structure
 
 ```text
-configs/                  task and experiment YAML configurations
-data/                     data instructions; raw data normally stays out of Git
-docs/                     registration, decisions, references, contributions
-paper/                    paper outline and references
-reports/                  experiment records, metrics, figures, errors, submissions
-scripts/                  command-line entry points
-src/semeval_project/      reusable Python package
-  data/                   loading and validation
-  models/                 baseline and advanced systems
-  evaluation/             official metric adapter
-  analysis/               error analysis
-tests/                    automated tests
-README.md
-requirements.txt
-pyproject.toml
-.gitignore
-.env.example
+SemEval-2027-NLP-Project/
+│
+├── README.md
+├── pyproject.toml
+├── requirements.txt
+├── .gitignore
+├── .env.example
+│
+├── configs/
+│   ├── task.yaml
+│   ├── baseline.yaml
+│   └── final_system.yaml
+│
+├── data/
+│   ├── raw/
+│   └── processed/
+│
+├── docs/
+│
+├── shared/
+│   └── baseline/
+│
+├── members/
+│   ├── member_1/
+│   │   ├── configs/
+│   │   └── src/
+│   ├── member_2/
+│   │   ├── configs/
+│   │   └── src/
+│   ├── member_3/
+│   │   ├── configs/
+│   │   └── src/
+│   └── member_4/
+│       ├── configs/
+│       └── src/
+│
+├── final_system/
+│   ├── src/
+│   ├── evaluation/
+│   └── outputs/
+│
+├── src/
+│   └── semeval2027/
+│       └── __init__.py
+│
+└── tests/
 ```
 
-## Setup (Windows PowerShell)
+### Directory Responsibilities
+
+| Directory | Purpose |
+|---|---|
+| `configs/` | Shared task, baseline, and final-system configurations. |
+| `data/raw/` | Original datasets obtained from the official task repository. |
+| `data/processed/` | Cleaned, transformed, and prepared datasets. |
+| `docs/` | Project documentation, references, decisions, and contribution records. |
+| `shared/baseline/` | The baseline implementation shared by all team members. |
+| `members/` | Individual implementations and experiments developed by each member. |
+| `final_system/` | The integrated system selected by the team, including its implementation, evaluation, and outputs. |
+| `src/semeval2027/` | Reusable Python package code shared across the project. |
+| `tests/` | Automated tests for project components. |
+
+## Task Overview
+
+**SemEval-2027 Task 2: DiCo-NLI**
+
+- Track: 1
+- Language: English
+- Task: Natural Language Inference (NLI)
+- Input: A pair of sentences.
+- Output: One of four semantic relation labels.
+
+### Classification Labels
+
+| Label | Description | ID |
+|---|---|---:|
+| EQUIVALENCE | Both sentences entail each other. | 0 |
+| FORWARD_ENTAILMENT | The first sentence entails the second. | 1 |
+| BACKWARD_ENTAILMENT | The second sentence entails the first. | 2 |
+| NEGATIVE_OTHER | None of the above relations holds. | 3 |
+
+Official task repository:  
+https://github.com/ilopezgazpio/SemEval-2027-Task-2-DiCo-NLI
+
+## Setup
+
+### Windows (PowerShell)
 
 ```powershell
 py -3 -m venv .venv
 .\.venv\Scripts\Activate.ps1
+
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 pip install -e .
 ```
 
-If activation is blocked, call `.\.venv\Scripts\python.exe` instead of `python`.
+If virtual environment activation is blocked, use:
 
-## Setup (macOS/Linux)
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+### macOS / Linux
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
+
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 pip install -e .
 ```
 
-## Reproducible workflow
+## Team Experimentation Workflow
 
-The scripts are entry-point scaffolds. They are **not complete experiments** until task-specific data/model/metric code is added and tested.
+The project separates individual experimentation from the shared baseline and final integrated system.
 
-```bash
-python scripts/validate_data.py --config configs/task.yaml
-python scripts/train.py --config configs/baseline.yaml --seed 42
-python scripts/train.py --config configs/advanced.yaml --seed 42
-python scripts/evaluate.py --config configs/evaluation.yaml --split dev
-python scripts/run_ablation.py --config configs/ablations.yaml
-python scripts/predict.py --config configs/submission.yaml --split test
-python scripts/validate_submission.py --config configs/submission.yaml
-python scripts/error_analysis.py --config configs/error_analysis.yaml
+### 1. Shared Baseline
+
+All team members use the same baseline implementation located in:
+
+```text
+shared/baseline/
 ```
 
-For every run, record the Git commit, config, config hash, seed, data/split version, model/checkpoint, preprocessing, hyperparameters, software/hardware, command, metrics, prediction path, and output checksum. Do not claim bit-for-bit determinism unless verified.
+Its configuration is maintained in:
 
-## Experiments
+```text
+configs/baseline.yaml
+```
 
-At least three variants must be compared with controlled changes. Change one factor at a time where possible.
+### 2. Individual Experiments
 
-| Run | System | Controlled change | Seed | Dev official metric | Test/leaderboard | Config |
-|---|---|---|---:|---:|---:|---|
-| B-01 | Simple baseline | Reference | 42 | Pending | Pending | `configs/baseline.yaml` |
-| S-01 | Advanced system | Advanced method | 42 | Pending | Pending | `configs/advanced.yaml` |
-| A-01 | Ablation 1 | TODO | 42 | Pending | Pending | `configs/ablations.yaml` |
-| A-02 | Ablation 2 | TODO | 42 | Pending | Pending | `configs/ablations.yaml` |
-| A-03 | Ablation 3 | TODO | 42 | Pending | Pending | `configs/ablations.yaml` |
+Each member develops and evaluates their own approaches independently.
 
-Use the exact official metric as the primary metric. Do not substitute a convenient metric. Keep development results separate from official test/leaderboard results.
+```text
+members/member_1/
+members/member_2/
+members/member_3/
+members/member_4/
+```
 
-## Error analysis
+Each member can maintain multiple models and experiments inside their own `src/` and `configs/` directories.
 
-Include error counts/rates, meaningful permitted subsets, concrete correct/incorrect development examples, likely causes, and limitations. Clearly separate observations from hypotheses. Never inspect hidden test labels.
+### 3. Final System
 
+After comparing the individual approaches, the team selects the most suitable system for integration.
 
-## External resources and AI-tool declaration
+The integrated implementation and its evaluation are maintained in:
 
-List every external dataset, pretrained model, library, repository, and substantial code source in `docs/REFERENCES_AND_RESOURCES.md`, including version, URL/citation, licence, and use.
+```text
+final_system/
+```
 
-**AI-tool declaration (complete before submission):** TODO — identify AI tools actually used and describe their use in coding, debugging, analysis, or writing. The team remains responsible for all submitted work and must be able to explain it.
+The final system should be evaluated against the shared baseline and other relevant experimental approaches.
 
-## Scientific paper
+## Evaluation
 
-Use the official SemEval/ACL template. The paper must be in English, include all members as authors, and contain at least five pages of content excluding references. Required sections: abstract; introduction; background/related work; system description; experimental setup; results; analysis/discussion; conclusion/future work; ethics/limitations and AI-tool declaration; references; author contribution statement. See `paper/README.md`.
+The official task evaluation includes:
 
-## Integrity
+- **Weighted F1:** Evaluates classification performance while accounting for class frequencies.
+- **SoftCons:** Measures consistency of directional predictions across sentence-pair reversals.
+- **HardCons:** Measures consistency of predictions with the expected reversed-pair relationship.
 
-Never fabricate results, citations, leaderboard submissions, or contribution claims. Never use test labels. Follow the task's data, model, and submission rules.
+Additional diagnostic metrics may include:
+
+- Macro F1
+- Accuracy
+- Per-class precision, recall, and F1
+- Confusion matrix
+
+Development evaluation must use the official development data and reference annotations.
+
+Do not use hidden test labels for model selection or experimentation.
+
+## Reproducibility
+
+Every experiment should record:
+
+- Experiment name and responsible team member.
+- Git commit hash.
+- Configuration file and its values.
+- Random seed.
+- Dataset and split version.
+- Preprocessing and feature extraction steps.
+- Model architecture and pretrained checkpoint.
+- Hyperparameters.
+- Python and library versions.
+- Training and evaluation commands.
+- Development metrics.
+- Model checkpoint and prediction locations.
+
+Use fixed seeds where possible and document any sources of nondeterminism.
+
+Model checkpoints should not be committed directly to Git when they are too large. Document their download location and exact version instead.
+
+## Experiment Tracking
+
+All experiments should be documented consistently.
+
+| Experiment | Owner | Approach | Configuration | Dev Results |
+|---|---|---|---|---|
+| Shared Baseline | Team | Simple baseline | `configs/baseline.yaml` | Pending |
+| Experiment 1 | Member 1 | To be documented | Member configuration | Pending |
+| Experiment 2 | Member 2 | To be documented | Member configuration | Pending |
+| Experiment 3 | Member 3 | To be documented | Member configuration | Pending |
+| Experiment 4 | Member 4 | To be documented | Member configuration | Pending |
+| Final System | Team | Selected integrated approach | `configs/final_system.yaml` | Pending |
+
+Ablation studies and additional experiments should be documented under the responsible member's experiment records.
+
+Compare controlled changes whenever possible, changing one component at a time to understand its contribution.
+
+## Data Management
+
+- Keep original official datasets in `data/raw/`.
+- Store cleaned and transformed datasets in `data/processed/`.
+- Never overwrite the original official data.
+- Do not commit large datasets or restricted files unless permitted.
+- Document dataset sources, preprocessing, and transformations.
+- Keep development and test data separate.
+
+## External Resources and AI Tools
+
+All external resources used in the project must be documented in `docs/`, including:
+
+- External datasets.
+- Pretrained models.
+- Libraries and frameworks.
+- Repositories and reused code.
+- AI tools used during development.
+
+Include relevant versions, URLs, citations, licences, and descriptions of how each resource was used.
+
+The team must also declare AI-tool usage according to the official project requirements. All submitted work remains the responsibility of the team.
+
+## Scientific Paper
+
+The team will prepare a scientific paper following the official SemEval/ACL formatting requirements.
+
+The paper should document:
+
+1. Abstract
+2. Introduction
+3. Background and Related Work
+4. System Description
+5. Experimental Setup
+6. Results
+7. Analysis and Discussion
+8. Conclusion and Future Work
+9. Ethics and Limitations
+10. AI-Tool Declaration
+11. References
+12. Author Contributions
+
+All team members should be appropriately acknowledged as authors and their contributions accurately described.
+
+## Project Integrity
+
+- Never fabricate experimental results, citations, or leaderboard submissions.
+- Never use hidden test labels.
+- Do not claim improvements without supporting evaluation results.
+- Document external resources and reused code.
+- Report individual contributions accurately.
+- Follow the official task rules and submission requirements.
+
+---
+
+**Project:** SemEval-2027 Task 2 – DiCo-NLI  
+**Track:** Track 1 – English  
+**Repository:** https://github.com/NadaMohamed24/SemEval-2027-NLP-Project
