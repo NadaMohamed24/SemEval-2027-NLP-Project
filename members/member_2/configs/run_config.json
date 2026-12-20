@@ -1,0 +1,29 @@
+{
+  "run_dir": "/content/ynie_e1/20261218_222146_868277",
+  "start_checkpoint": "/content/ynie_e1/20261218_222146_868277/best",
+  "start_checkpoint_sha256": "33d39284d26ef137435fad35a216212785225928347a9fa4d4413fefd0139dc3",
+  "model_id": "ynie/bart-large-snli_mnli_fever_anli_R1_R2_R3-nli",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "batch_size": 8,
+  "continuation_epochs": 1,
+  "evals_per_epoch": 4,
+  "patience": 2,
+  "backbone_lr": 5e-06,
+  "head_lr": 2e-05,
+  "weight_decay": 0.01,
+  "warmup_ratio": 0.05,
+  "max_grad_norm": 1.0,
+  "consistency_lambda": 1.0,
+  "amp_dtype": "torch.bfloat16",
+  "selection_rule": "dev macro F1, ties broken by NEGATIVE_OTHER F1",
+  "train_rows": 2982,
+  "augmented_rows": 3456,
+  "python": "3.13.18",
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "gpu": "Tesla T4"
+}
