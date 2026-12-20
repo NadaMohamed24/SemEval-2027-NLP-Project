@@ -1,0 +1,20 @@
+{
+  "experiment": "E2",
+  "metrics": {
+    "weighted_f1": 0.841939,
+    "soft_cons": 0.880866,
+    "hard_cons": 0.841155,
+    "macro_f1": 0.823585,
+    "negative_f1": 0.678261,
+    "negative_precision": 0.629032,
+    "negative_recall": 0.735849,
+    "accuracy": 0.839394,
+    "errors": 106,
+    "class_f1": {
+      "EQUIVALENCE": 0.829412,
+      "FORWARD_ENTAILMENT": 0.896,
+      "BACKWARD_ENTAILMENT": 0.890667,
+      "NEGATIVE_OTHER": 0.678261
+    }
+  }
+}
