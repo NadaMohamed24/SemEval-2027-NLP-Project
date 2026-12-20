@@ -1,30 +1,5 @@
 # SemEval 2027 Project 
 
-**Status:** Initial repository scaffold; task-specific code and results are pending.  
-**Selected task/subtask:** TODO — use the exact official SemEval task name.  
-**Course code:** TODO | **Coordinator:** TODO | **Platform/team ID:** TODO
-
-## Project requirements checklist
-
-- [ ] Select one official SemEval-2027 task/subtask and review its task-specific rules.
-- [ ] Register the team; retain non-sensitive proof in `docs/registration/`.
-- [ ] Implement at least one simple baseline.
-- [ ] Report the organizers' baseline, where available.
-- [ ] Implement at least one advanced approach beyond course scope.
-- [ ] Compare at least three variants with controlled changes.
-- [ ] Use the official metric; report development and test separately.
-- [ ] Report multiple random seeds where practical.
-- [ ] Generate predictions in the official format and submit to the official leaderboard.
-- [ ] Perform quantitative and qualitative error analysis with concrete examples.
-- [ ] Provide reproducible code, environment file, fixed seeds, and detailed instructions.
-- [ ] Follow data/model/external-resource/submission rules; never use test labels.
-- [ ] Cite external datasets, models, libraries, and code.
-- [ ] Declare AI-assistant use in this README and in the paper.
-- [ ] Record each member's model-development and optimization contributions.
-- [ ] Prepare the 5–7 minute presentation/demo and individual discussion.
-
-
-
 ## Repository layout
 
 ```text
