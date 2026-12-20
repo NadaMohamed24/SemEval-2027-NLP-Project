@@ -1,5 +1,0 @@
-task_config: "configs/task.yaml"
-model_checkpoint: "TODO"
-input_path: "data/raw/test"
-output_path: "outputs/submission/predictions"
-official_format: "TODO_OFFICIAL_SCHEMA"

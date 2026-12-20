@@ -1,5 +1,0 @@
-task_config: "configs/task.yaml"
-split: "dev"
-predictions: "outputs/predictions/dev_predictions"
-gold: "data/raw/dev"
-output_dir: "reports/error_analysis"
