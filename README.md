@@ -23,25 +23,7 @@
 - [ ] Record each member's model-development and optimization contributions.
 - [ ] Prepare the 5–7 minute presentation/demo and individual discussion.
 
-## Official task information — complete from the task website
 
-| Field | Value |
-|---|---|
-| Official task/subtask | TODO |
-| Official task URL | TODO |
-| Task overview paper | TODO |
-| Objective and input/output | TODO |
-| Languages | TODO |
-| Dataset URL/version | TODO |
-| Data licence and terms | TODO |
-| External data/model restrictions | TODO |
-| Official metric | TODO |
-| Prediction/submission format | TODO |
-| Submission platform and limits | TODO |
-| Evaluation period | TODO |
-| Team registration evidence | `docs/registration/` |
-
-The task-specific website takes precedence over the general SemEval task list.
 
 ## Repository layout
 
@@ -122,21 +104,6 @@ Use the exact official metric as the primary metric. Do not substitute a conveni
 
 Include error counts/rates, meaningful permitted subsets, concrete correct/incorrect development examples, likely causes, and limitations. Clearly separate observations from hypotheses. Never inspect hidden test labels.
 
-## Submission log
-
-| Submission ID | Date | System/commit | Split | Official score | Notes |
-|---|---|---|---|---:|---|
-| Pending | Pending | Pending | Pending | Pending | Not submitted |
-
-## Team contributions
-
-Every member must contribute to implementation and the paper. The course document explicitly says a contribution cannot consist only of visualization, evaluation, writing, or presentation; contributions must include experiments for optimization and model creation toward the task goal.
-
-| Member | Model/method developed | Experiments and optimization owned | Analysis/paper contribution |
-|---|---|---|---|
-| TODO | TODO | TODO | TODO |
-
-Keep this table consistent with `docs/CONTRIBUTIONS.md` and the paper appendix.
 
 ## External resources and AI-tool declaration
 
