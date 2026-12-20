@@ -1,0 +1,7 @@
+run,config,seed,val_f1,weighted_f1,soft_cons,hard_cons,neg_f1,date
+avg_only_seed42,avg_only,42,0.824,0.828,0.917,0.8412,0.684,2026-12-16 22:40
+avg_only_seed43,avg_only,43,0.8142,0.8322,0.8989,0.8375,0.6721,2026-12-16 22:43
+avg_only_seed44,avg_only,44,0.8079,0.8505,0.8989,0.8592,0.6721,2026-12-16 22:46
+stable_all_seed42,stable_all,42,0.7926,0.8199,0.9278,0.8592,0.6161,2026-12-16 22:49
+stable_all_seed43,stable_all,43,0.8085,0.8115,0.917,0.8484,0.5991,2026-12-16 22:52
+stable_all_seed44,stable_all,44,0.8211,0.8265,0.9278,0.8628,0.6291,2026-12-16 22:56

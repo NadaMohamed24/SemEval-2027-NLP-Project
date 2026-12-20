@@ -1,0 +1,7 @@
+run,variant,seed,val_f1,weighted_f1,soft_cons,hard_cons,neg_f1,date
+two_head_seed42,two_head,42,0.8219,0.8333,0.8881,0.8375,0.656,2026-12-20 16:19
+two_head_seed43,two_head,43,0.8223,0.8389,0.9061,0.852,0.6667,2026-12-20 16:25
+two_head_seed44,two_head,44,0.8187,0.819,0.8881,0.852,0.5579,2026-12-20 16:31
+one_head_control_seed42,one_head_control,42,0.8358,0.8158,0.9061,0.8339,0.6379,2026-12-20 16:37
+one_head_control_seed43,one_head_control,43,0.8189,0.8386,0.9025,0.8592,0.6383,2026-12-20 16:43
+one_head_control_seed44,one_head_control,44,0.8299,0.8069,0.8989,0.8303,0.6034,2026-12-20 16:49

@@ -1,0 +1,16 @@
+run,model,seed,epochs,batch,lr,max_len,weighted_f1,soft_cons,hard_cons,macro_f1,accuracy,notes,date,val_f1
+electra_base_baseline_seed42,google/electra-base-discriminator,42,8,32,5e-05,64,0.8033,0.8303,0.787,0.7829,0.8015,plain classification head; epoch chosen on dev (optimistic),2026-12-11 20:44,
+electra_base_valsplit_seed42,google/electra-base-discriminator,42,8,32,5e-05,64,0.7099,0.7437,0.6787,0.6878,0.7091,plain head; epoch chosen on held-out validation split,2026-12-11 20:51,0.7261
+electra_base_valsplit_seed43,google/electra-base-discriminator,43,8,32,5e-05,64,0.8052,0.8339,0.787,0.7839,0.803,plain head; epoch chosen on held-out validation split,2026-12-11 20:53,0.8076
+electra_base_valsplit_seed44,google/electra-base-discriminator,44,8,32,5e-05,64,0.7697,0.8375,0.7509,0.7519,0.7697,plain head; epoch chosen on held-out validation split,2026-12-11 20:55,0.7868
+deberta_base_valsplit_seed42,microsoft/deberta-v3-base,42,8,32,5e-05,64,0.8312,0.8736,0.8303,0.8101,0.8258,plain head; epoch chosen on held-out validation split,2026-12-11 21:35,0.8267
+deberta_base_valsplit_seed43,microsoft/deberta-v3-base,43,8,32,5e-05,64,0.8119,0.87,0.8051,0.7924,0.8076,plain head; epoch chosen on held-out validation split,2026-12-11 21:43,0.8191
+deberta_base_valsplit_seed44,microsoft/deberta-v3-base,44,8,32,5e-05,64,0.822,0.8412,0.7942,0.8027,0.8167,plain head; epoch chosen on held-out validation split,2026-12-11 21:51,0.8176
+baseline_joint_seed42,microsoft/deberta-v3-base,42,8,16,5e-05,64,0.8292,0.8953,0.8448,0.8075,0.8242,baseline model + joint decoding (step 3 only),2026-12-11 23:10,0.8267
+v1_consist_single_seed42,microsoft/deberta-v3-base,42,8,16,5e-05,64,0.8221,0.8736,0.8159,0.8029,0.8182,pair training + consistency loss (step 1); single vs joint decoding,2026-12-11 23:15,0.8249
+v1_consist_joint_seed42,microsoft/deberta-v3-base,42,8,16,5e-05,64,0.8215,0.9025,0.8339,0.8023,0.8182,pair training + consistency loss (step 1); single vs joint decoding,2026-12-11 23:15,0.8249
+v2_equiv_equiv_seed42,microsoft/deberta-v3-base,42,8,16,5e-05,64,0.8207,0.8917,0.8303,0.8004,0.8167,antisymmetric architecture only (step 2),2026-12-11 23:18,0.8234
+v3_equiv_consist_equiv_seed42,microsoft/deberta-v3-base,42,8,16,5e-05,64,0.8423,0.917,0.8592,0.8237,0.8394,antisymmetric architecture + consistency loss (steps 2+1),2026-12-11 23:21,0.8307
+v3_equiv_consist_equiv_seed43,microsoft/deberta-v3-base,43,8,16,5e-05,64,0.8547,0.9061,0.8628,0.8361,0.85,antisymmetric architecture + consistency loss (steps 2+1),2026-12-11 23:29,0.8304
+v3_equiv_consist_equiv_seed44,microsoft/deberta-v3-base,44,8,16,5e-05,64,0.8225,0.8881,0.8375,0.7996,0.8167,antisymmetric architecture + consistency loss (steps 2+1),2026-12-11 23:32,0.829
+v3_equiv_consist_saved_equiv_seed42,microsoft/deberta-v3-base,42,8,16,5e-05,64,0.8423,0.917,0.8592,0.8237,0.8394,retrained with weights saved for handoff,2026-12-15 23:19,0.8307

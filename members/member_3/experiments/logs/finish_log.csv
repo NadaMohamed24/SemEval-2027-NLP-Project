@@ -1,0 +1,13 @@
+run,variant,stage,seed,val_f1,weighted_f1,soft_cons,hard_cons,date
+B_plus_es_eu_stage1_seed42,B_plus_es_eu,stage1,42,0.8138,0.8318,0.8917,0.8556,2026-12-20 19:31
+B_plus_es_eu_finish_seed42,B_plus_es_eu,finish,42,0.8116,0.8452,0.9242,0.8809,2026-12-20 19:32
+A_eng_only_stage1_seed42,A_eng_only,stage1,42,0.8058,0.8122,0.8989,0.8339,2026-12-20 19:35
+A_eng_only_finish_seed42,A_eng_only,finish,42,0.7957,0.8032,0.8664,0.8087,2026-12-20 19:36
+B_plus_es_eu_stage1_seed43,B_plus_es_eu,stage1,43,0.817,0.8452,0.9278,0.8736,2026-12-20 19:45
+B_plus_es_eu_finish_seed43,B_plus_es_eu,finish,43,0.834,0.8343,0.9025,0.852,2026-12-20 19:46
+A_eng_only_stage1_seed43,A_eng_only,stage1,43,0.8043,0.8315,0.9314,0.8664,2026-12-20 19:49
+A_eng_only_finish_seed43,A_eng_only,finish,43,0.7922,0.8409,0.8989,0.8556,2026-12-20 19:50
+B_plus_es_eu_stage1_seed44,B_plus_es_eu,stage1,44,0.8187,0.8452,0.9097,0.8736,2026-12-20 19:56
+B_plus_es_eu_finish_seed44,B_plus_es_eu,finish,44,0.8408,0.8407,0.8989,0.8628,2026-12-20 19:57
+A_eng_only_stage1_seed44,A_eng_only,stage1,44,0.8142,0.8293,0.8917,0.8412,2026-12-20 20:01
+A_eng_only_finish_seed44,A_eng_only,finish,44,0.8055,0.8132,0.8845,0.8267,2026-12-20 20:02
