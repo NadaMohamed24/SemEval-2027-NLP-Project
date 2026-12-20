@@ -1,4 +1,4 @@
-# SemEval 2027 Project — [TEAM NAME]
+# SemEval 2027 Project 
 
 **Status:** Initial repository scaffold; task-specific code and results are pending.  
 **Selected task/subtask:** TODO — use the exact official SemEval task name.  
