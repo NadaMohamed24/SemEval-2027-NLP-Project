@@ -1,0 +1,8 @@
+{
+  "model_file": "model/v3_equiv_consist_seed42.pt",
+  "seed": 42,
+  "val_f1": 0.8307,
+  "weighted_f1": 0.8423,
+  "soft_cons": 0.917,
+  "hard_cons": 0.8592
+}
