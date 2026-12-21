@@ -136,18 +136,8 @@ With `--run paper`, all paths below start at `members/member_1/runs/bart_nli/pap
 | [Comparison](src/compare.py) | `final_comparison_metrics.csv`, `final_comparison_rows.csv`, `class_f1.png`, `confusion.png` |
 | Run provenance | `environment.json` and `backbone_revision.txt` |
 
-Compare the new metrics CSV with the table in Section 1. The offline `check` command always reads the archived notebooks, even after retraining.
 
 For future replication, retain the run manifest, model revision, input files and predictions. Record the project commit with `git rev-parse HEAD` from the project root. The manifest records input hashes, task commit, Python, installed packages and settings. GPU precision and nondeterministic operations can still affect results. Keep checkpoints and restricted data outside Git.
 
-## Troubleshooting
 
-| Symptom | Action |
-|---|---|
-| Missing training file | Check the processed CSV path or pass the same `--csv` argument to every stage. |
-| Missing dev file or scorer | Run `prepare` and confirm the official checkout contains both dev files and the evaluation module. |
-| Unexpected label counts | Confirm the cleaned English Track 1 split and exact label spelling. |
-| Earlier stage required | Run the missing stage under the same run name. |
-| Inputs or environment changed | Restore the previous environment and files, or start a new run name from E1. |
-| Changed archive | Restore the original notebooks before checking. Keep edited copies separate. |
 
