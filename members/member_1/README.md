@@ -16,8 +16,7 @@ python members/member_1/src/bart_nli/run.py check
 
 | Saved notebook | Correct / 660 | Accuracy | Macro F1 | Weighted F1 | Negative F1 | SoftCons | HardCons |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| [E1 · Direct classifier](/members/member_1/experiments/E1
-/E1_Baseline.ipynb) | 551 | 83.48% | 0.8100 | 0.8326 | 0.6269 | 0.8917 | 0.8484 |
+| [E1 · Direct classifier](/members/member_1/experiments/E1/E1_Baseline.ipynb) | 551 | 83.48% | 0.8100 | 0.8326 | 0.6269 | 0.8917 | 0.8484 |
 | [E2 · Negative specialist](notebooks/bart_nli/E2_Negative_Specialist.ipynb) | 554 | 83.94% | 0.8236 | 0.8419 | 0.6783 | 0.8809 | 0.8412 |
 | [E3 · Directional model](notebooks/bart_nli/E3_Directional_Entailment.ipynb) | 505 | 76.52% | 0.7495 | 0.7692 | 0.5941 | 0.8881 | 0.7834 |
 
