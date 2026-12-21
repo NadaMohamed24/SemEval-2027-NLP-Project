@@ -17,8 +17,8 @@ python members/member_1/src/bart_nli/run.py check
 | Saved notebook | Correct / 660 | Accuracy | Macro F1 | Weighted F1 | Negative F1 | SoftCons | HardCons |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | [E1 · Direct classifier](/members/member_1/experiments/E1/E1_Baseline.ipynb) | 551 | 83.48% | 0.8100 | 0.8326 | 0.6269 | 0.8917 | 0.8484 |
-| [E2 · Negative specialist](notebooks/bart_nli/E2_Negative_Specialist.ipynb) | 554 | 83.94% | 0.8236 | 0.8419 | 0.6783 | 0.8809 | 0.8412 |
-| [E3 · Directional model](notebooks/bart_nli/E3_Directional_Entailment.ipynb) | 505 | 76.52% | 0.7495 | 0.7692 | 0.5941 | 0.8881 | 0.7834 |
+| [E2 · Negative specialist](/members/member_1/experiments/E2/E2_Negative_Specialist.ipynb) | 554 | 83.94% | 0.8236 | 0.8419 | 0.6783 | 0.8809 | 0.8412 |
+| [E3 · Directional model](/members/member_1/experiments/E3/E3_Directional_Entailment.ipynb) | 505 | 76.52% | 0.7495 | 0.7692 | 0.5941 | 0.8881 | 0.7834 |
 
 
 The check verifies notebook hashes and reconstructs the confusion matrices from the error counts saved in E3. It prints the correct count, macro F1, weighted F1 and negative F1 for each trial and compares them with [scores.json](configs/bart_nli/scores.json). Accuracy is the correct count divided by 660. SoftCons and HardCons come from the saved official scorer output. Recomputing them requires paired predictions.
