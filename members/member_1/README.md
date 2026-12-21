@@ -1,6 +1,6 @@
 # Member 1 | BART-large experiments for English DiCo-NLI
 
-[Project overview](../../README.md) · [Experiment record](../../docs/member_1_bart_nli.md) · [Training data](#3-prepare-the-data) · [Run all trials](#4-run-the-experiments)
+[Project overview](../../README.md) · [Training data](#3-prepare-the-data) · [Run all trials](#4-run-the-experiments)
 
 I evaluated three ways to classify phrase pairs in SemEval-2027 Task 2, Track 1. E1 predicts the relation directly. E2 adds a detector for pairs where neither phrase entails the other. E3 checks entailment in each direction and combines the answers.
 
