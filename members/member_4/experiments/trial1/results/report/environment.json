@@ -1,0 +1,114 @@
+{
+ "inputs": {
+  "train_clean_track1.csv": "/kaggle/input/datasets/nadamamabdrabo/handoff/handoff_for_teammate/data/train_clean_track1.csv",
+  "val_split_pair_ids.csv": "/kaggle/input/datasets/nadamamabdrabo/handoff/handoff_for_teammate/data/val_split_pair_ids.csv",
+  "dev_track1_participant_labeled.csv": "/kaggle/input/datasets/nadamamabdrabo/handoff/handoff_for_teammate/data/dev_track1_participant_labeled.csv",
+  "dev_track1_reference.csv": "/kaggle/input/datasets/nadamamabdrabo/handoff/handoff_for_teammate/data/dev_track1_reference.csv",
+  "dico_lib.py": "/kaggle/input/datasets/nadamamabdrabo/handoff/handoff_for_teammate/dico_lib.py",
+  "evaluation_functions": "/kaggle/input/datasets/nadamamabdrabo/handoff/handoff_for_teammate/evaluation_functions"
+ },
+ "data": {
+  "train_clean_track1.csv": {
+   "rows": 2982,
+   "sha256_16": "2d4539c71ec79843"
+  },
+  "val_split_pair_ids.csv": {
+   "rows": 289,
+   "sha256_16": "ba8fc89913a315af"
+  },
+  "dev_track1_participant_labeled.csv": {
+   "rows": 660,
+   "sha256_16": "80b7152f7ccf0d34"
+  },
+  "dev_track1_reference.csv": {
+   "rows": 660,
+   "sha256_16": "8d5cd11c1c60df3c"
+  }
+ },
+ "backbone": "microsoft/deberta-v3-base",
+ "cfg": {
+  "max_len": 64,
+  "epochs": 8,
+  "batch_items": 16,
+  "lr": 5e-05,
+  "lam": 1.0,
+  "weight_decay": 0.01
+ },
+ "smoke": false,
+ "grid": [
+  {
+   "name": "ens_T2_a0.5",
+   "teacher": "ensemble",
+   "T": 2.0,
+   "alpha": 0.5
+  },
+  {
+   "name": "ens_T4_a0.5",
+   "teacher": "ensemble",
+   "T": 4.0,
+   "alpha": 0.5
+  },
+  {
+   "name": "ens_Tauto_a0.5",
+   "teacher": "ensemble",
+   "T": "auto",
+   "alpha": 0.5
+  },
+  {
+   "name": "ens_T2_a0.3",
+   "teacher": "ensemble",
+   "T": 2.0,
+   "alpha": 0.3
+  },
+  {
+   "name": "ens_T2_a0.7",
+   "teacher": "ensemble",
+   "T": 2.0,
+   "alpha": 0.7
+  },
+  {
+   "name": "oof_T1_a0.5",
+   "teacher": "oof",
+   "T": 1.0,
+   "alpha": 0.5
+  },
+  {
+   "name": "oof_T2_a0.5",
+   "teacher": "oof",
+   "T": 2.0,
+   "alpha": 0.5
+  },
+  {
+   "name": "oof_T2_a0.7",
+   "teacher": "oof",
+   "T": 2.0,
+   "alpha": 0.7
+  }
+ ],
+ "oof": {
+  "folds": 4,
+  "seed": 42
+ },
+ "sweep_seeds": [
+  42,
+  43,
+  44
+ ],
+ "final_seeds": [
+  45,
+  46,
+  47,
+  48,
+  49
+ ],
+ "early_stop": {
+  "patience": 3,
+  "min_delta": 0.001
+ },
+ "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+ "torch": "2.11.0+cu130",
+ "transformers": "5.20.2",
+ "sklearn": "1.6.1",
+ "gpu": "Tesla T4",
+ "started": "2026-12-22T04:28:08"
+}

@@ -1,0 +1,38 @@
+run,group,config,teacher,T,alpha,seed,best_epoch,stopped_epoch,val_f1,val_loss,weighted_f1,soft_cons,hard_cons,macro_f1,warnings,seconds,peak_gpu_gb,date
+ctrl_seed42,control,ctrl,none,0.0,0.0,42,3,6,0.8307,0.5432,0.8423,0.917,0.8592,0.8237,large train/val loss gap (overfitting),186.2,4.57,2026-12-22 04:31
+ctrl_seed43,control,ctrl,none,0.0,0.0,43,8,8,0.8304,1.1033,0.8547,0.9061,0.8628,0.8361,best epoch is the last: val F1 may still be rising; large train/val loss gap (overfitting),254.0,4.57,2026-12-22 04:36
+ctrl_seed44,control,ctrl,none,0.0,0.0,44,3,6,0.829,0.534,0.8225,0.8881,0.8375,0.7996,large train/val loss gap (overfitting),187.4,4.57,2026-12-22 04:39
+sw_ens_T2_a0.5_seed42,sweep,ens_T2_a0.5,ensemble,2.0,0.5,42,5,8,0.8295,0.7852,0.8264,0.8809,0.8339,0.8042,large train/val loss gap (overfitting),245.0,4.57,2026-12-22 04:55
+sw_ens_T2_a0.5_seed43,sweep,ens_T2_a0.5,ensemble,2.0,0.5,43,8,8,0.81,0.8565,0.8461,0.8989,0.8556,0.8262,best epoch is the last: val F1 may still be rising; large train/val loss gap (overfitting),244.6,4.57,2026-12-22 04:59
+sw_ens_T2_a0.5_seed44,sweep,ens_T2_a0.5,ensemble,2.0,0.5,44,3,6,0.8233,0.7226,0.8381,0.9242,0.8773,0.814,large train/val loss gap (overfitting),182.7,4.57,2026-12-22 05:02
+sw_ens_T4_a0.5_seed42,sweep,ens_T4_a0.5,ensemble,4.0,0.5,42,8,8,0.8351,0.8055,0.826,0.8989,0.8375,0.8062,best epoch is the last: val F1 may still be rising; large train/val loss gap (overfitting),246.6,4.57,2026-12-22 05:06
+sw_ens_T4_a0.5_seed43,sweep,ens_T4_a0.5,ensemble,4.0,0.5,43,4,7,0.8275,0.7458,0.834,0.9061,0.8556,0.8119,large train/val loss gap (overfitting),215.6,4.57,2026-12-22 05:10
+sw_ens_T4_a0.5_seed44,sweep,ens_T4_a0.5,ensemble,4.0,0.5,44,7,8,0.8272,0.8273,0.837,0.8953,0.8484,0.816,large train/val loss gap (overfitting),245.9,4.57,2026-12-22 05:14
+sw_ens_Tauto_a0.5_seed42,sweep,ens_Tauto_a0.5,ensemble,2.226,0.5,42,4,7,0.8333,0.779,0.8157,0.8736,0.8195,0.794,large train/val loss gap (overfitting),212.5,4.57,2026-12-22 05:18
+sw_ens_Tauto_a0.5_seed43,sweep,ens_Tauto_a0.5,ensemble,2.226,0.5,43,6,6,0.815,0.8407,0.8388,0.9206,0.8592,0.8203,large train/val loss gap (overfitting),183.6,4.57,2026-12-22 05:21
+sw_ens_Tauto_a0.5_seed44,sweep,ens_Tauto_a0.5,ensemble,2.226,0.5,44,8,8,0.8396,0.7544,0.8466,0.9061,0.8628,0.8259,best epoch is the last: val F1 may still be rising; large train/val loss gap (overfitting),246.4,4.57,2026-12-22 05:25
+sw_ens_T2_a0.3_seed42,sweep,ens_T2_a0.3,ensemble,2.0,0.3,42,4,7,0.8203,0.8304,0.8145,0.8881,0.8303,0.7917,large train/val loss gap (overfitting),213.9,4.57,2026-12-22 05:28
+sw_ens_T2_a0.3_seed43,sweep,ens_T2_a0.3,ensemble,2.0,0.3,43,6,8,0.8243,0.8497,0.8324,0.917,0.8592,0.8113,large train/val loss gap (overfitting),244.2,4.57,2026-12-22 05:33
+sw_ens_T2_a0.3_seed44,sweep,ens_T2_a0.3,ensemble,2.0,0.3,44,2,5,0.8225,0.5475,0.8243,0.9242,0.8664,0.7997,large train/val loss gap (overfitting),151.4,4.57,2026-12-22 05:35
+sw_ens_T2_a0.7_seed42,sweep,ens_T2_a0.7,ensemble,2.0,0.7,42,2,5,0.816,0.5462,0.8211,0.917,0.8592,0.7962,large train/val loss gap (overfitting),151.6,4.57,2026-12-22 05:38
+sw_ens_T2_a0.7_seed43,sweep,ens_T2_a0.7,ensemble,2.0,0.7,43,6,8,0.8185,0.8112,0.8474,0.8989,0.852,0.8289,large train/val loss gap (overfitting),244.1,4.57,2026-12-22 05:42
+sw_ens_T2_a0.7_seed44,sweep,ens_T2_a0.7,ensemble,2.0,0.7,44,5,8,0.8381,0.7832,0.8294,0.9025,0.8592,0.8042,large train/val loss gap (overfitting),242.5,4.57,2026-12-22 05:46
+sw_oof_T1_a0.5_seed42,sweep,oof_T1_a0.5,oof,1.0,0.5,42,7,8,0.8446,0.4668,0.8477,0.9097,0.8628,0.8281,,243.4,4.57,2026-12-22 05:50
+sw_oof_T1_a0.5_seed43,sweep,oof_T1_a0.5,oof,1.0,0.5,43,3,6,0.8389,0.4461,0.839,0.9278,0.8664,0.8198,,182.8,4.57,2026-12-22 05:53
+sw_oof_T1_a0.5_seed44,sweep,oof_T1_a0.5,oof,1.0,0.5,44,4,7,0.8338,0.4728,0.8308,0.9134,0.8592,0.8084,,213.1,4.57,2026-12-22 05:57
+sw_oof_T2_a0.5_seed42,sweep,oof_T2_a0.5,oof,2.0,0.5,42,5,8,0.8439,0.5386,0.8278,0.8917,0.8412,0.8062,,246.4,4.57,2026-12-22 06:01
+sw_oof_T2_a0.5_seed43,sweep,oof_T2_a0.5,oof,2.0,0.5,43,3,6,0.836,0.5507,0.8196,0.9061,0.8412,0.7986,,187.2,4.57,2026-12-22 06:04
+sw_oof_T2_a0.5_seed44,sweep,oof_T2_a0.5,oof,2.0,0.5,44,2,5,0.8186,0.6075,0.7937,0.8773,0.8087,0.7712,,153.7,4.57,2026-12-22 06:07
+sw_oof_T2_a0.7_seed42,sweep,oof_T2_a0.7,oof,2.0,0.7,42,4,6,0.8394,0.5029,0.8246,0.8809,0.8303,0.8032,,184.5,4.57,2026-12-22 06:10
+sw_oof_T2_a0.7_seed43,sweep,oof_T2_a0.7,oof,2.0,0.7,43,4,7,0.8264,0.5686,0.8257,0.9206,0.8628,0.8022,,220.1,4.57,2026-12-22 06:13
+sw_oof_T2_a0.7_seed44,sweep,oof_T2_a0.7,oof,2.0,0.7,44,4,7,0.8353,0.5457,0.8041,0.8845,0.8231,0.7803,,220.5,4.57,2026-12-22 06:17
+cf_ctrl_seed45,confirm_control,ctrl,none,0.0,0.0,45,3,6,0.8258,0.5366,0.832,0.917,0.8592,0.8108,large train/val loss gap (overfitting),187.7,4.57,2026-12-22 06:20
+cf_oof_T1_a0.5_seed45,confirm,oof_T1_a0.5,oof,1.0,0.5,45,3,6,0.8374,0.5126,0.8401,0.8989,0.852,0.8193,,184.9,4.57,2026-12-22 06:24
+cf_ctrl_seed46,confirm_control,ctrl,none,0.0,0.0,46,6,8,0.8135,1.0834,0.8256,0.8773,0.8303,0.8034,large train/val loss gap (overfitting),243.6,4.57,2026-12-22 06:28
+cf_oof_T1_a0.5_seed46,confirm,oof_T1_a0.5,oof,1.0,0.5,46,7,8,0.8424,0.4862,0.8362,0.8989,0.852,0.8145,,244.3,4.57,2026-12-22 06:32
+cf_ctrl_seed47,confirm_control,ctrl,none,0.0,0.0,47,2,5,0.8307,0.4856,0.8353,0.9025,0.8628,0.8106,large train/val loss gap (overfitting),151.5,4.57,2026-12-22 06:34
+cf_oof_T1_a0.5_seed47,confirm,oof_T1_a0.5,oof,1.0,0.5,47,6,8,0.8521,0.4834,0.8265,0.9206,0.8592,0.8043,,244.3,4.57,2026-12-22 06:38
+cf_ctrl_seed48,confirm_control,ctrl,none,0.0,0.0,48,6,8,0.8335,0.9158,0.8397,0.9097,0.8592,0.8191,large train/val loss gap (overfitting),242.5,4.57,2026-12-22 06:43
+cf_oof_T1_a0.5_seed48,confirm,oof_T1_a0.5,oof,1.0,0.5,48,7,8,0.8599,0.4533,0.8368,0.8881,0.8448,0.8153,,242.4,4.57,2026-12-22 06:47
+cf_ctrl_seed49,confirm_control,ctrl,none,0.0,0.0,49,6,8,0.8154,1.0041,0.8312,0.9278,0.8628,0.8105,large train/val loss gap (overfitting),242.9,4.56,2026-12-22 06:51
+cf_oof_T1_a0.5_seed49,confirm,oof_T1_a0.5,oof,1.0,0.5,49,2,5,0.8347,0.4756,0.8214,0.8845,0.8267,0.8006,,151.6,4.57,2026-12-22 06:53
