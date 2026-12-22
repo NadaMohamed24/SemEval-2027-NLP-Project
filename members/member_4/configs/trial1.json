@@ -1,0 +1,9 @@
+{
+  "trial": "trial1: knowledge distillation on the two-view DeBERTa main system",
+  "base_code": "members/member_3/src/dico_lib.py",
+  "chosen_on_validation": {"name": "oof_T1_a0.5", "teacher": "out-of-fold", "T": 1.0, "alpha": 0.5, "folds": 4},
+  "sweep_seeds": [42, 43, 44],
+  "confirmation_seeds": [45, 46, 47, 48, 49],
+  "early_stopping": {"patience": 3, "min_delta": 0.001},
+  "note": "Record of the run. The notebook takes its settings from its own SETTINGS cell."
+}

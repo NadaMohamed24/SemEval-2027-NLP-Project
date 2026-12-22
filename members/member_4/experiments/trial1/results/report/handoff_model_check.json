@@ -1,0 +1,1 @@
+{"got": {"val_f1": 0.8307097152910674, "weighted_f1": 0.8423446740354517, "soft_cons": 0.9169675090252708, "hard_cons": 0.8592057761732852}, "reference": {"val_f1": 0.8307, "weighted_f1": 0.8423, "soft_cons": 0.917, "hard_cons": 0.8592}, "exact_match": true}

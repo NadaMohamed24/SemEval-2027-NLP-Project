@@ -29,3 +29,6 @@ and that the data source and scorer lines say what you expect.
 ## Reproducibility
 Seeds and deterministic torch settings are fixed. GPU type and library versions can still change the last decimals.
 `results/` records the versions; paste the printed DeBERTa commit hash into `revision` to pin the model.
+
+## Trials
+- [Trial 1: distillation](experiments/trial1/README.md): no reliable gain on dev; main system kept.
