@@ -1,0 +1,165 @@
+{
+ "track": 1,
+ "data_source": "attached files (Kaggle dataset / local folder)",
+ "paths": {
+  "train": "train_clean_track1.csv",
+  "val_ids": "val_split_pair_ids.csv",
+  "dev_ref": "dev_track1_reference.csv",
+  "dev_lab": "dev_track1_participant_labeled.csv",
+  "test_unlabeled": null,
+  "scorer": "evaluation_functions"
+ },
+ "scorer": "official",
+ "seeds": [
+  42,
+  43,
+  44
+ ],
+ "split_sizes": {
+  "train": 2484,
+  "val": 498,
+  "dev": 660
+ },
+ "env": {
+  "python": "3.13.16",
+  "platform": "Linux-6.18.67+-x86_64-with-glibc2.39",
+  "kaggle": true,
+  "numpy": "2.1.3",
+  "pandas": "2.3.3",
+  "scipy": "1.16.3",
+  "sklearn": "1.6.1",
+  "nltk": "3.9.1",
+  "gensim": "4.4.0",
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "sentence_transformers": "5.7.0",
+  "gpu": "Tesla T4"
+ },
+ "external_resources": [
+  {
+   "name": "GloVe wiki-gigaword-100",
+   "via": "gensim-data",
+   "access": "open",
+   "data": "Wikipedia+Gigaword (public)",
+   "family": "static embeddings"
+  },
+  {
+   "name": "sentence-transformers/all-MiniLM-L6-v2",
+   "via": "HF Hub",
+   "access": "open-weight",
+   "data": "public",
+   "family": "encoder-only"
+  },
+  {
+   "name": "sentence-transformers/all-mpnet-base-v2",
+   "via": "HF Hub",
+   "access": "open-weight",
+   "data": "public",
+   "family": "encoder-only"
+  },
+  {
+   "name": "bert-base-uncased (WordPiece tokenizer only)",
+   "via": "HF Hub",
+   "access": "open-weight",
+   "data": "n/a",
+   "family": "encoder-only"
+  },
+  {
+   "name": "cross-encoder/nli-deberta-v3-base",
+   "via": "HF Hub",
+   "access": "open-weight",
+   "data": "SNLI + MultiNLI (public)",
+   "family": "encoder-only"
+  },
+  {
+   "name": "microsoft/deberta-v3-base",
+   "via": "HF Hub",
+   "access": "open-weight",
+   "data": "public",
+   "family": "encoder-only"
+  }
+ ],
+ "task_metadata": {
+  "access_regime": "open-weight",
+  "external_data_use": "public data (pretrained checkpoints only; PhrasIS NOT used)",
+  "systems_in_this_notebook": [
+   "B0 organizers: majority",
+   "B1 organizers: random (seed 2027)",
+   "B2 TF-IDF 1-2gram + LogReg",
+   "B3 best traditional: 3e MPNet-base (frozen) + LinearSVM +sym",
+   "B4 best incl. frozen NLI: NLI cross-encoder logits (A\u2192B, B\u2192A) + GradBoost +sym",
+   "B5 strongest traditional (hand-crafted): overlap + subset + length features + GradBoost +sym",
+   "B6 controlled neural (plain fine-tuned): DeBERTa-v3-base (no reversal handling) + softmax head"
+  ]
+ },
+ "run_name": "baseline",
+ "deberta_config": {
+  "model": "microsoft/deberta-v3-base",
+  "revision": "main",
+  "max_length": 64,
+  "batch_size": 16,
+  "eval_batch_size": 64,
+  "max_epochs": 10,
+  "patience": 3,
+  "min_delta": 0.001,
+  "lr": 2e-05,
+  "head_lr": 0.0001,
+  "weight_decay": 0.01,
+  "warmup_ratio": 0.1,
+  "max_grad_norm": 1.0,
+  "overfit_check": true,
+  "smoke_test": false
+ },
+ "deberta_best_epoch": {
+  "42": 5,
+  "43": 8,
+  "44": 8
+ },
+ "gradboost_best_iter": {
+  "42": 180
+ },
+ "dev_table": [
+  {
+   "system": "B0 organizers: majority",
+   "wF1": 0.1287,
+   "SoftCons": 0.0,
+   "HardCons": 0.0
+  },
+  {
+   "system": "B1 organizers: random (seed 2027)",
+   "wF1": 0.248,
+   "SoftCons": 0.1697,
+   "HardCons": 0.0433
+  },
+  {
+   "system": "B2 TF-IDF 1-2gram + LogReg",
+   "wF1": 0.4741,
+   "SoftCons": 0.7653,
+   "HardCons": 0.4693
+  },
+  {
+   "system": "B3 best traditional: 3e MPNet-base (frozen) + LinearSVM +sym",
+   "wF1": 0.5645,
+   "SoftCons": 0.9567,
+   "HardCons": 0.6643
+  },
+  {
+   "system": "B4 best incl. frozen NLI: NLI cross-encoder logits (A\u2192B, B\u2192A) + GradBoost +sym",
+   "wF1": 0.6663,
+   "SoftCons": 0.9061,
+   "HardCons": 0.7148
+  },
+  {
+   "system": "B5 strongest traditional (hand-crafted): overlap + subset + length features + GradBoost +sym",
+   "wF1": 0.61,
+   "SoftCons": 0.7906,
+   "HardCons": 0.6137
+  },
+  {
+   "system": "B6 controlled neural (plain fine-tuned): DeBERTa-v3-base (no reversal handling) + softmax head",
+   "wF1": 0.8241,
+   "SoftCons": 0.87,
+   "HardCons": 0.8195
+  }
+ ]
+}

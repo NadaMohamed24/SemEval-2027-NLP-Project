@@ -1,0 +1,8 @@
+system,wF1,SoftCons,HardCons
+B0 organizers: majority,0.1287,0.0,0.0
+B1 organizers: random (seed 2027),0.248,0.1697,0.0433
+B2 TF-IDF 1-2gram + LogReg,0.4741,0.7653,0.4693
+B3 best traditional: 3e MPNet-base (frozen) + LinearSVM +sym,0.5645,0.9567,0.6643
+"B4 best incl. frozen NLI: NLI cross-encoder logits (A→B, B→A) + GradBoost +sym",0.6663,0.9061,0.7148
+B5 strongest traditional (hand-crafted): overlap + subset + length features + GradBoost +sym,0.61,0.7906,0.6137
+B6 controlled neural (plain fine-tuned): DeBERTa-v3-base (no reversal handling) + softmax head,0.8241,0.87,0.8195

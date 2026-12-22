@@ -1,0 +1,17 @@
+confusion,text1,text2,label,pred,rel_type
+NEGATIVE_OTHER → BACKWARD_ENTAILMENT  (n=32),"with candles , wine , and a teapot","with candles , wine , and a purple plastic bowl",NEGATIVE_OTHER,BACKWARD_ENTAILMENT,partial substitution
+NEGATIVE_OTHER → BACKWARD_ENTAILMENT  (n=32),convicted,get jail time,NEGATIVE_OTHER,BACKWARD_ENTAILMENT,no lexical overlap
+NEGATIVE_OTHER → BACKWARD_ENTAILMENT  (n=32),in a fenced area,in a gated yard,NEGATIVE_OTHER,BACKWARD_ENTAILMENT,partial substitution
+NEGATIVE_OTHER → BACKWARD_ENTAILMENT  (n=32),airline pilots,2 Turkish Airlines pilots,NEGATIVE_OTHER,BACKWARD_ENTAILMENT,partial substitution
+EQUIVALENCE → BACKWARD_ENTAILMENT  (n=25),the U.S.,US,EQUIVALENCE,BACKWARD_ENTAILMENT,no lexical overlap
+EQUIVALENCE → BACKWARD_ENTAILMENT  (n=25),in Belgian coach crash,in Belgian bus crash,EQUIVALENCE,BACKWARD_ENTAILMENT,partial substitution
+EQUIVALENCE → BACKWARD_ENTAILMENT  (n=25),In Bhutto Death,over Bhutto murder,EQUIVALENCE,BACKWARD_ENTAILMENT,partial substitution
+EQUIVALENCE → BACKWARD_ENTAILMENT  (n=25),Two people,Couple,EQUIVALENCE,BACKWARD_ENTAILMENT,no lexical overlap
+EQUIVALENCE → FORWARD_ENTAILMENT  (n=25),US,the U.S.,EQUIVALENCE,FORWARD_ENTAILMENT,no lexical overlap
+EQUIVALENCE → FORWARD_ENTAILMENT  (n=25),in Belgian bus crash,in Belgian coach crash,EQUIVALENCE,FORWARD_ENTAILMENT,partial substitution
+EQUIVALENCE → FORWARD_ENTAILMENT  (n=25),over Bhutto murder,In Bhutto Death,EQUIVALENCE,FORWARD_ENTAILMENT,partial substitution
+EQUIVALENCE → FORWARD_ENTAILMENT  (n=25),Couple,Two people,EQUIVALENCE,FORWARD_ENTAILMENT,no lexical overlap
+FORWARD_ENTAILMENT → EQUIVALENCE  (n=24),after Zimmerman,George Zimmerman,FORWARD_ENTAILMENT,EQUIVALENCE,partial substitution
+FORWARD_ENTAILMENT → EQUIVALENCE  (n=24),Girls,Two girls,FORWARD_ENTAILMENT,EQUIVALENCE,pure insertion / deletion
+FORWARD_ENTAILMENT → EQUIVALENCE  (n=24),anti-protest laws,anti-protest law,FORWARD_ENTAILMENT,EQUIVALENCE,partial substitution
+FORWARD_ENTAILMENT → EQUIVALENCE  (n=24),Egypt ministry,Egypt,FORWARD_ENTAILMENT,EQUIVALENCE,pure insertion / deletion
