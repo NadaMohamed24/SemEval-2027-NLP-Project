@@ -1,0 +1,7 @@
+# Versions from requirements/frozen/ynie_continuation_colab.txt (full Colab freeze, reference only)
+torch==2.14.1
+transformers==5.24.1
+pandas==2.2.3
+tqdm==4.67.3
+safetensors==0.8.0
+ipython

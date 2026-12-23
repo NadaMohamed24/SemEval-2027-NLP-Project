@@ -1,20 +1,21 @@
 task:
-  name: "TODO_OFFICIAL_TASK_NAME"
-  subtask: "TODO"
-  official_url: "TODO"
-  language: "TODO"
-  input_format: "TODO"
-  target_format: "TODO"
+  name: "SemEval-2027 Task 2: Directional-Consistent Fine-Grained NLI (DiCo-NLI)"
+  subtask: "Track 1 (English)"
+  official_url: "https://github.com/ilopezgazpio/SemEval-2027-Task-2-DiCo-NLI"
+  official_commit_used_for_verification: "2c3e909bfa263a583976d30e2f3fcfc43fedff20"
+  language: "en"
+  input_format: "CSV with instance_id, pair_id, text1, text2"
+  target_format: "CSV with instance_id, label (EQUIVALENCE | FORWARD_ENTAILMENT | BACKWARD_ENTAILMENT | NEGATIVE_OTHER)"
 data:
   root: "data"
-  train: "data/raw/train"
-  dev: "data/raw/dev"
-  test: "data/raw/test"
-  licence: "TODO"
-  external_data_allowed: "TODO_CHECK_OFFICIAL_RULES"
+  train_raw: "data/raw/dico_nli_train_track1_participant_labeled.csv"
+  train: "data/processed/train_clean_track1.csv"
+  dev: "data/raw/dico_nli_dev_track1_participant_labeled.csv"
+  validation_split: "data/splits/val_split_pair_ids.csv"
+  test: null            # not released by the organisers yet
+  licence: "GPL-3.0 (LICENSE file of the official task repository)"
+  external_data_allowed: "Yes unless the final rules restrict it; must be documented. PhrasIS must NOT be used."
 evaluation:
-  primary_metric: "TODO_OFFICIAL_METRIC"
+  official_metrics: ["weighted_f1", "soft_cons", "hard_cons"]   # no single primary metric
   higher_is_better: true
   test_labels_available: false
-reproducibility:
-  seeds: [42, 123, 2027]

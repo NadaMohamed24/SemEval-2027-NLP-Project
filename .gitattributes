@@ -1,0 +1,7 @@
+# Keep data, results and notebooks byte-identical on every OS (their hashes are checked)
+*.csv -text
+*.ipynb -text
+*.json -text
+*.zip binary
+*.pdf binary
+*.png binary

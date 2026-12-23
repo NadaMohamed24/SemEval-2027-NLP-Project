@@ -1,0 +1,22 @@
+approach: approach1_v2_v3
+model_id: ynie/bart-large-snli_mnli_fever_anli_R1_R2_R3-nli
+start_checkpoint: /content/ynie_e1/20261218_222146_868277/best   # path hard-coded in the notebook
+data:
+  train_csv: data/processed/train_clean_track1.csv
+  dev_dir: SemEval-2027-Task-2-DiCo-NLI/final_data/dev
+seeds: [42, 43, 44]
+training:
+  epochs: 1
+  evals_per_epoch: 4
+  batch_size: 8
+  backbone_lr: 5.0e-6
+  head_lr: 2.0e-5
+  weight_decay: 0.01
+  warmup_ratio: 0.05
+  max_grad_norm: 1.0
+  patience: 2
+selection_rule: dev macro F1, ties broken by NEGATIVE_OTHER F1
+variants:
+  V1c_continue_only:          {reverse_aug: false, consistency_lambda: 0.0}
+  V2_reverse_aug:             {reverse_aug: true,  consistency_lambda: 0.0}
+  V3_reverse_aug_consistency: {reverse_aug: true,  consistency_lambda: 1.0}

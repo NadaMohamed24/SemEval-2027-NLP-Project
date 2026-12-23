@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "semeval-2027-team-project"
 version = "0.1.0"
-description = "Course project system for a SemEval-2027 task"
+description = "SemEval-2027 Task 2 (DiCo-NLI), Track 1: team systems"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = []

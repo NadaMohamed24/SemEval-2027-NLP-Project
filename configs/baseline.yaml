@@ -1,6 +1,9 @@
+# Summary of the shared baseline. The notebook holds the executed settings;
+# configs/baselines/baseline.json holds the DeBERTa (B6) settings.
 experiment:
-  run_name: "simple-baseline"
-  method: "TODO_TASK_APPROPRIATE_SIMPLE_BASELINE"
-  seed: 42
+  run_name: "baseline"
+  method: "B0-B6 ladder; reference neural baseline B6 = plain fine-tuned DeBERTa-v3-base"
+  notebook: "notebooks/03_baselines/nlpbaseline.ipynb"
+  seeds: [42, 43, 44]
   task_config: "configs/task.yaml"
-  output_dir: "outputs/baseline"
+  results_dir: "results/baselines"

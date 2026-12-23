@@ -2,25 +2,29 @@ __pycache__/
 *.py[cod]
 *.egg-info/
 .pytest_cache/
-.venv/
+.venv*/
 venv/
 .env
 !.env.example
-data/raw/*
-data/processed/*
-!data/raw/.gitkeep
-!data/processed/.gitkeep
-checkpoints/
-models/
+
+# Downloaded or generated (patterns starting with / apply to the repository root only)
+/data/external/
+/outputs/
+/checkpoints/
+/models/
+
+# Model weights
 *.ckpt
 *.pt
 *.pth
 *.onnx
 *.safetensors
-outputs/
-logs/
+
 *.log
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
+
+# notebooks write here when run locally
+/notebooks/**/results/

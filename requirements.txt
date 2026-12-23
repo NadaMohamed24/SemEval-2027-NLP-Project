@@ -1,3 +1,4 @@
+# Core: data cleaning, result verification, tests (no GPU needed)
 numpy
 pandas
 scikit-learn

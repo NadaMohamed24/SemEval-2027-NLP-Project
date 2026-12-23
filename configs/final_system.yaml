@@ -1,0 +1,11 @@
+# Final system: two-view DeBERTa-v3-base. Read by semeval2027.deberta_two_view.reproduce_main.
+model: microsoft/deberta-v3-base
+equivariant: true        # antisymmetric head: reversed view swaps FORWARD and BACKWARD
+seeds: [42, 43, 44]
+train:
+  max_len: 64
+  epochs: 8
+  batch_items: 16
+  lr: 5.0e-5
+  lam: 1.0               # weight of the symmetric-KL consistency penalty
+  weight_decay: 0.01

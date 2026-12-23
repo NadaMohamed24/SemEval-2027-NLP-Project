@@ -1,0 +1,10 @@
+# Versions were not recorded for this screening notebook.
+torch
+transformers
+peft
+pandas
+numpy
+scikit-learn
+matplotlib
+seaborn
+sentencepiece
