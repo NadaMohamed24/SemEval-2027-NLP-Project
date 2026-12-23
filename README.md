@@ -55,14 +55,7 @@ Official metrics: **Weighted F1**, **SoftCons** (predictions on swapped pairs ar
 └── docs/                 reports, old notes, old-to-new file map
 ```
 
-This is the common Python "src layout": importable code and scripts live in `src/`, while notebooks, configs, data and results stay outside it. Code that exists only inside a notebook stays there. Generated files go to `outputs/` and downloads to `data/external/`; both are ignored by Git.
 
-| Folder name | Old location |
-|---|---|
-| `bart_nli` | `members/member_1` |
-| `ynie_continuation` | `members/member_2` |
-| `deberta_two_view` | `members/member_3` |
-| `baselines`, `distillation` | `members/member_4` |
 
 ## 3. Setup
 
@@ -285,10 +278,10 @@ There is no reliable gain on dev, so the main system was kept.
 
 | Contributor | Work |
 |---|---|
-| Member 1 | LoRA screening, BART trials E1-E3 |
-| Member 2 | BART continuation V1c-V3 |
-| Member 3 | Two-view DeBERTa (final system), ablations, extensions |
-| Member 4 | Baselines, distillation |
+| Alaa  | LoRA screening, BART trials E1-E3 |
+| Rokaya| BART continuation V1c-V3 |
+| Shahd | Two-view DeBERTa (final system), ablations, extensions |
+| Nada  | Baselines, distillation |
 
 **AI tools:** Claude (Anthropic) and ChatGPT (OpenAI) were used for experiment planning, code drafting and debugging, and drafting text. Claude was also used to reorganize this repository. All training results come from code run by the team.
 
