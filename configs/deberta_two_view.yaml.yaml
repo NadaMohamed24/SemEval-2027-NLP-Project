@@ -1,4 +1,4 @@
-# Final system: two-view DeBERTa-v3-base. Read by semeval2027.deberta_two_view.reproduce_main.
+# Two-view DeBERTa-v3-base. Read by semeval2027.deberta_two_view.reproduce_main.
 model: microsoft/deberta-v3-base
 equivariant: true        # antisymmetric head: reversed view swaps FORWARD and BACKWARD
 seeds: [42, 43, 44]
