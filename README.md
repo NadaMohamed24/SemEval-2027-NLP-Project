@@ -2,7 +2,6 @@
 
 Team project for [Directional-Consistent Fine-Grained Natural Language Inference](https://github.com/ilopezgazpio/SemEval-2027-Task-2-DiCo-NLI). Given two short phrases, a system predicts one of four relations, and its answer should stay consistent when the two phrases are swapped.
 
-**Final system:** a two-view DeBERTa-v3-base with an antisymmetric head and a consistency loss. Dev weighted F1 **0.840 ± 0.016**, SoftCons **0.904 ± 0.015**, HardCons **0.853 ± 0.014** (3 seeds).
 
 ## Contents
 
