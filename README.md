@@ -285,7 +285,7 @@ There is no reliable gain on dev, so the distilled model was not adopted.
 
 | Contributor | Work |
 |---|---|
-| Alaa     | LoRA screening, BART trials E1-E3 |
+| Alaa     | LoRA screening, BART trials , EDA |
 | Rokaya   | BART continuation V1c-V3 |
 | Shahd    | Two-view DeBERTa, ablations, extensions |
 | Nada     | Baselines, distillation |
