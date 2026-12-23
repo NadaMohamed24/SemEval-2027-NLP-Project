@@ -24,7 +24,7 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 HANDOFF = os.path.join(ROOT, "outputs", "handoff", "handoff_for_teammate")
 if not os.path.isdir(os.path.join(HANDOFF, "evaluation_functions")):
     sys.exit("Missing working folder. Run: python -m semeval2027.prepare")
-cfg = yaml.safe_load(open(os.path.join(ROOT, "configs", "final_system.yaml")))
+cfg = yaml.safe_load(open(os.path.join(ROOT, "configs", "deberta_two_view.yaml")))
 D.CFG.update(cfg["train"])
 D.init(HANDOFF)
 
