@@ -46,7 +46,7 @@ Official metrics: **Weighted F1**, **SoftCons** (predictions on swapped pairs ar
 │   ├── verify.py         re-score all saved predictions
 │   ├── report_inputs.py  build the inputs of the report notebook
 │   ├── bart_nli/         BART-large trials E1-E3
-│   └── deberta_two_view/ final system
+│   └── deberta_two_view/ two-view DeBERTa
 ├── notebooks/            executed notebooks, unchanged
 ├── results/              saved predictions, scores and logs
 ├── requirements/         dependencies per system
@@ -54,7 +54,14 @@ Official metrics: **Weighted F1**, **SoftCons** (predictions on swapped pairs ar
 └── docs/                 reports, old notes, old-to-new file map
 ```
 
+This is the common Python "src layout": importable code and scripts live in `src/`, while notebooks, configs, data and results stay outside it. Code that exists only inside a notebook stays there. Generated files go to `outputs/` and downloads to `data/external/`; both are ignored by Git.
 
+| Folder name | Old location |
+|---|---|
+| `bart_nli` | `members/member_1` |
+| `ynie_continuation` | `members/member_2` |
+| `deberta_two_view` | `members/member_3` |
+| `baselines`, `distillation` | `members/member_4` |
 
 ## 3. Setup
 
@@ -87,7 +94,7 @@ Expected: `verify` ends with `52/52 runs match the recorded scores.` The first r
 
 Retraining needs a CUDA GPU (the recorded runs used a Tesla T4) and internet access for the Hugging Face models.
 
-### 5.1 Final system: two-view DeBERTa
+### 5.1 Two-view DeBERTa
 
 Run on Linux, WSL or Colab (the training library calls `python3`).
 
@@ -99,7 +106,7 @@ python -m semeval2027.deberta_two_view.reproduce_main          # seed 42
 python -m semeval2027.deberta_two_view.reproduce_main --all    # seeds 42, 43, 44
 ```
 
-Settings are in `configs/final_system.yaml`. The script prints `PASS` if dev F1 is within ±0.01, and SoftCons and HardCons within ±0.02, of the logged values. The original log timestamps show about 3-8 minutes between seed runs.
+Settings are in `configs/deberta_two_view.yaml`. The script prints `PASS` if dev F1 is within ±0.01, and SoftCons and HardCons within ±0.02, of the logged values. The original log timestamps show about 3-8 minutes between seed runs.
 
 ### 5.2 BART-large trials (E1-E3)
 
@@ -162,7 +169,7 @@ All scores are on the 660-row development set.
 
 | System | Seeds | Weighted F1 | SoftCons | HardCons | Selected on |
 |---|---:|---:|---:|---:|---|
-| **Final: two-view DeBERTa** | 3 | **0.840 ± 0.016** | **0.904 ± 0.015** | **0.853 ± 0.014** | validation |
+| Two-view DeBERTa | 3 | 0.840 ± 0.016 | 0.904 ± 0.015 | 0.853 ± 0.014 | validation |
 | Baseline B6: plain DeBERTa-v3-base | 3 | 0.819 ± 0.015 | 0.885 ± 0.010 | 0.829 ± 0.013 | validation |
 | BART E1: direct classifier | 1 | 0.833 | 0.892 | 0.848 | dev |
 | BART E2: negative specialist | 1 | 0.842 | 0.881 | 0.841 | dev |
@@ -171,7 +178,7 @@ All scores are on the 660-row development set.
 | BART V2: + reversed pairs | 3 | 0.829 ± 0.009 | 0.844 ± 0.023 | 0.814 ± 0.021 | dev |
 | BART V3: + consistency loss | 3 | 0.830 ± 0.003 | 0.838 ± 0.006 | 0.815 ± 0.004 | dev |
 
-### 6.2 Final system by seed
+### 6.2 Two-view DeBERTa by seed
 
 | Seed | Validation F1 | Dev F1 | SoftCons | HardCons |
 |---:|---:|---:|---:|---:|
@@ -222,14 +229,14 @@ From `results/deberta_two_view/logs/`. Rows with one seed have no spread.
 | DeBERTa, plain head (batch 32) | 3 | 0.822 ± 0.010 | 0.862 ± 0.018 | 0.810 ± 0.019 |
 | Consistency loss only | 1 | 0.822 | 0.874 | 0.816 |
 | Antisymmetric head only | 1 | 0.821 | 0.892 | 0.830 |
-| Head + loss (final) | 3 | 0.840 ± 0.016 | 0.904 ± 0.015 | 0.853 ± 0.014 |
+| Head + loss | 3 | 0.840 ± 0.016 | 0.904 ± 0.015 | 0.853 ± 0.014 |
 | Averaging only | 3 | 0.837 ± 0.012 | 0.905 ± 0.010 | 0.846 ± 0.012 |
 | All stability tricks | 3 | 0.819 ± 0.008 | 0.924 ± 0.006 | 0.857 ± 0.007 |
 | Two heads | 3 | 0.830 ± 0.010 | 0.894 ± 0.010 | 0.847 ± 0.008 |
 | mDeBERTa, English only | 3 | 0.824 ± 0.011 | 0.907 ± 0.021 | 0.847 ± 0.017 |
 | mDeBERTa, English + Spanish + Basque | 3 | 0.841 ± 0.008 | 0.910 ± 0.018 | 0.868 ± 0.010 |
 
-The multilingual variant has a slightly higher mean HardCons than the final system. It was run in notebooks that are not in this repository.
+The multilingual variant has a slightly higher mean HardCons than the two-view DeBERTa. It was run in notebooks that are not in this repository.
 
 A NEGATIVE_OTHER bias of 1.0 improved validation but lowered dev F1 from 0.842 to 0.819.
 
@@ -244,21 +251,22 @@ Saved multilingual scores for all tracks (`scores/track*_scores.json`):
 
 ### 6.7 Knowledge distillation (mean of 5 new seeds)
 
-| Metric | Main system | Distilled | Seeds where distilled is better |
+| Metric | Two-view DeBERTa | Distilled | Seeds where distilled is better |
 |---|---:|---:|---|
 | Validation F1 | 0.824 | 0.845 | 5 of 5 |
 | Dev weighted F1 | 0.833 | 0.832 | 2 of 5 |
 | Dev SoftCons | 0.907 | 0.898 | 2 of 5 |
 | Dev HardCons | 0.855 | 0.847 | 1 of 5 |
 
-There is no reliable gain on dev, so the main system was kept.
+There is no reliable gain on dev, so the distilled model was not adopted.
 
 ## 7. Reproducibility notes and limits
 
 - **Exact:** re-scoring saved predictions and rebuilding the cleaned data.
-- **Retraining:** may differ with GPU type, library versions and nondeterministic operations. The distillation run matched the final system's seed-42 scores exactly on a Kaggle T4.
+- **Retraining:** may differ with GPU type, library versions and nondeterministic operations. The distillation run matched the two-view DeBERTa's seed-42 scores exactly on a Kaggle T4.
 - **Seeds:** 42, 43, 44 (distillation confirmation: 45-49).
-- **Not recorded:** the Hugging Face model revisions of the original runs, the torch version of the original final-system run, and LoRA screening library versions.
+- **Not recorded:** the Hugging Face model revisions of the original runs, the torch version of the original two-view DeBERTa run, and LoRA screening library versions.
+- **Logs only, no training code in this repository:** ELECTRA ablation, mDeBERTa multilingual runs (including the track 2-4 scores), stability tricks and averaging, two-head variant, NEGATIVE_OTHER bias and second-stage trials. These cannot be retrained from this repository.
 - **Not stored:** trained model weights. They must be retrained.
 - **E1-E3:** the scripts follow the notebooks' procedure; identical predictions are not guaranteed.
 
@@ -267,7 +275,7 @@ There is no reliable gain on dev, so the main system was kept.
 | Resource | Use |
 |---|---|
 | [Official task repository](https://github.com/ilopezgazpio/SemEval-2027-Task-2-DiCo-NLI) (GPL-3.0), commit `2c3e909` | Data and scorer |
-| `microsoft/deberta-v3-base`, `microsoft/mdeberta-v3-base` | Final system, baselines, extension |
+| `microsoft/deberta-v3-base`, `microsoft/mdeberta-v3-base` | Two-view DeBERTa, baselines, extension |
 | `ynie/bart-large-snli_mnli_fever_anli_R1_R2_R3-nli` | BART systems |
 | `facebook/bart-large`, `facebook/bart-large-mnli`, `google/flan-t5-large` | LoRA screening |
 | `google/electra-base-discriminator` | Ablation |
@@ -277,11 +285,11 @@ There is no reliable gain on dev, so the main system was kept.
 
 | Contributor | Work |
 |---|---|
-| Alaa  | LoRA screening, BART trials E1-E3 |
-| Rokaya| BART continuation V1c-V3 |
-| Shahd | Two-view DeBERTa (final system), ablations, extensions |
-| Nada  | Baselines, distillation |
+| Alaa     | LoRA screening, BART trials E1-E3 |
+| Rokaya   | BART continuation V1c-V3 |
+| Shahd    | Two-view DeBERTa, ablations, extensions |
+| Nada     | Baselines, distillation |
 
 **AI tools:** Claude (Anthropic) and ChatGPT (OpenAI) were used for experiment planning, code drafting and debugging, and drafting text. Claude was also used to reorganize this repository. All training results come from code run by the team.
 
-**Integrity:** no hidden test labels are used (they are not released), and every score above comes from a file in `results/` or a saved notebook output.
+**Integrity:** no hidden test labels are used , and every score above comes from a file in `results/` or a saved notebook output.
